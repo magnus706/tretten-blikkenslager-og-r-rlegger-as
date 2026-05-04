@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tretten Blikkenslager og Rørlegger AS – Rørlegger i Gudbrandsdalen</title>
+<meta name="description" content="Rørleggerbedrift i Tretten med over 30 års erfaring. Vi tilbyr rørleggertjenester til private og bedrifter i Gudbrandsdalen og Øyer kommune. Mesterbrev og godkjent ansvarsrett.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --navy: #0a2540;
+    --navy-dark: #061a2e;
+    --navy-light: #1a3a5c;
+    --copper: #c87f4f;
+    --copper-light: #e0a47a;
+    --cream: #f6f1e8;
+    --cream-dark: #ebe3d3;
+    --ink: #1a1a1a;
+    --muted: #6b7280;
+    --line: #d4cab8;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; }
+  a { color: inherit; text-decoration: none; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 10px 0;
+    font-size: 14px;
+    border-bottom: 1px solid var(--navy-light);
+  }
+  .topbar-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .topbar-info { display: flex; gap: 24px; flex-wrap: wrap; }
+  .topbar-info span { display: inline-flex; align-items: center; gap: 8px; opacity: 0.9; }
+  .topbar-cta { color: var(--copper-light); font-weight: 600; }
+
+  /* ---------- HEADER / NAV ---------- */
+  header.site-head {
+    background: var(--cream);
+    padding: 20px 0;
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid var(--cream-dark);
+    backdrop-filter: blur(8px);
+  }
+  .head-inner { display: flex; justify-content: space-between; align-items: center; }
+  .logo-img { height: 52px; width: auto; display: block; }
+  .nav { display: flex; gap: 32px; align-items: center; }
+  .nav a {
+    font-weight: 500; font-size: 15px; color: var(--navy);
+    transition: color .2s ease; position: relative;
+  }
+  .nav a:hover { color: var(--copper); }
+  .nav .btn-call {
+    background: var(--navy); color: var(--cream);
+    padding: 10px 20px; border-radius: 999px;
+    font-weight: 600; transition: all .2s ease;
+  }
+  .nav .btn-call:hover { background: var(--copper); color: var(--white); transform: translateY(-1px); }
+
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--navy); margin: 5px 0; transition: .3s; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 80px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(200, 127, 79, 0.18), transparent 50%),
+      radial-gradient(ellipse at 20% 80%, rgba(26, 58, 92, 0.6), transparent 50%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px;
+    background: rgba(200, 127, 79, 0.15);
+    border: 1px solid rgba(200, 127, 79, 0.3);
+    border-radius: 999px;
+    color: var(--copper-light);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--copper-light);
+  }
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--copper-light); font-weight: 400;
+  }
+  .hero-lead {
+    font-size: 18px; opacity: 0.85;
+    max-width: 520px; margin-bottom: 36px;
+  }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--copper); color: var(--white);
+    padding: 16px 32px; border-radius: 999px;
+    font-weight: 600; font-size: 15px;
+    transition: all .25s ease;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-primary:hover { background: var(--copper-light); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(200,127,79,.3); }
+  .btn-secondary {
+    background: transparent; color: var(--cream);
+    padding: 16px 32px; border-radius: 999px;
+    font-weight: 600; font-size: 15px;
+    border: 1px solid rgba(246, 241, 232, 0.3);
+    transition: all .25s ease;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-secondary:hover { background: rgba(246, 241, 232, 0.1); border-color: var(--cream); }
+
+  .hero-illust {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 480px;
+    margin-left: auto;
+  }
+  .hero-illust svg { width: 100%; height: auto; }
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust {
+    background: var(--cream);
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 36px 0;
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    text-align: center;
+  }
+  .trust-item .num {
+    font-family: 'Fraunces', serif;
+    font-size: 42px; font-weight: 500;
+    color: var(--navy); line-height: 1;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .trust-item .num em { font-style: italic; color: var(--copper); }
+  .trust-item .lbl { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ---------- SECTION BASE ---------- */
+  section.block { padding: 100px 0; }
+  .sec-head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
+  .sec-eyebrow {
+    color: var(--copper); font-size: 13px;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    font-weight: 600; margin-bottom: 16px; display: block;
+  }
+  .sec-head h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 16px; color: var(--navy); }
+  .sec-head h2 em { font-style: italic; color: var(--copper); font-weight: 400; }
+  .sec-head p { color: var(--muted); font-size: 17px; }
+
+  /* ---------- TJENESTER ---------- */
+  .tjenester { background: var(--white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .service {
+    background: var(--cream);
+    padding: 36px 32px;
+    border-radius: 16px;
+    transition: all .3s ease;
+    position: relative;
+    border: 1px solid transparent;
+  }
+  .service:hover {
+    transform: translateY(-4px);
+    border-color: var(--copper);
+    box-shadow: 0 20px 40px rgba(10, 37, 64, 0.08);
+  }
+  .service-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: var(--navy);
+    color: var(--copper-light);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+  }
+  .service-icon svg { width: 28px; height: 28px; }
+  .service h3 { font-size: 22px; margin-bottom: 12px; color: var(--navy); }
+  .service p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+  /* ---------- PROSESS ---------- */
+  .prosess { background: var(--cream); position: relative; }
+  .prosess-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    counter-reset: step;
+    position: relative;
+  }
+  .step { position: relative; counter-increment: step; }
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--copper);
+    line-height: 1;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .step h3 { font-size: 20px; margin-bottom: 8px; color: var(--navy); }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* ---------- OM ---------- */
+  .om { background: var(--white); }
+  .om-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .om-text h2 { font-size: clamp(32px, 4vw, 44px); margin-bottom: 24px; color: var(--navy); }
+  .om-text h2 em { font-style: italic; color: var(--copper); font-weight: 400; }
+  .om-text p { font-size: 17px; color: var(--ink); margin-bottom: 18px; line-height: 1.7; }
+  .om-facts {
+    background: var(--cream);
+    padding: 40px;
+    border-radius: 16px;
+    border-left: 4px solid var(--copper);
+  }
+  .om-facts dl { display: grid; gap: 20px; }
+  .om-facts dt {
+    font-size: 13px; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .om-facts dd {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 500;
+    color: var(--navy);
+  }
+
+  /* ---------- KONTAKT ---------- */
+  .kontakt {
+    background: var(--navy);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .kontakt::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 50%, rgba(200, 127, 79, 0.15), transparent 60%);
+    pointer-events: none;
+  }
+  .kontakt .sec-head h2 { color: var(--cream); }
+  .kontakt .sec-head p { color: rgba(246, 241, 232, 0.75); }
+  .kontakt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    position: relative; z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .contact-card {
+    background: rgba(246, 241, 232, 0.05);
+    border: 1px solid rgba(246, 241, 232, 0.15);
+    border-radius: 16px;
+    padding: 36px 28px;
+    text-align: center;
+    transition: all .3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--cream);
+  }
+  .contact-card:hover {
+    background: rgba(200, 127, 79, 0.12);
+    border-color: var(--copper);
+    transform: translateY(-4px);
+  }
+  .contact-card-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--copper);
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .contact-card-icon svg { width: 26px; height: 26px; }
+  .contact-card .lbl {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: rgba(246, 241, 232, 0.6); margin-bottom: 8px;
+  }
+  .contact-card .val {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 500;
+  }
+
+  .vakt-bar {
+    margin-top: 48px;
+    padding: 24px 32px;
+    background: var(--copper);
+    color: var(--white);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative; z-index: 2;
+  }
+  .vakt-bar strong { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; }
+  .vakt-bar a { background: var(--white); color: var(--copper); padding: 12px 24px; border-radius: 999px; font-weight: 600; }
+  .vakt-bar a:hover { background: var(--cream); }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: var(--navy-dark);
+    color: rgba(246, 241, 232, 0.7);
+    padding: 48px 0 32px;
+    font-size: 14px;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 32px;
+  }
+  .foot-grid h4 {
+    color: var(--cream); font-family: 'DM Sans', sans-serif;
+    font-size: 13px; text-transform: uppercase;
+    letter-spacing: 0.12em; margin-bottom: 16px; font-weight: 600;
+  }
+  .foot-grid p, .foot-grid a { font-size: 14px; line-height: 1.8; display: block; }
+  .foot-grid a:hover { color: var(--copper-light); }
+  .foot-bottom {
+    padding-top: 24px;
+    border-top: 1px solid rgba(246, 241, 232, 0.1);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  /* ---------- SIGNATURE ---------- */
+  .signature {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--cream-dark);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .sig-line {
+    width: 48px; height: 2px;
+    background: var(--copper);
+    flex-shrink: 0;
+  }
+  .sig-text strong {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--navy);
+    display: block;
+    line-height: 1.2;
+  }
+  .sig-text span {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ---------- SCROLL PROGRESS ---------- */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--copper) 0%, var(--copper-light) 100%);
+    z-index: 200;
+    transition: width 0.1s ease-out;
+    box-shadow: 0 0 12px rgba(200, 127, 79, 0.5);
+  }
+
+  /* ---------- FLOATING CALL BUTTON (mobile) ---------- */
+  .float-call {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--copper);
+    color: var(--white);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(10, 37, 64, 0.25), 0 0 0 0 rgba(200, 127, 79, 0.5);
+    z-index: 90;
+    animation: pulseCall 2.5s ease-in-out infinite;
+    transition: transform 0.2s ease;
+  }
+  .float-call:active { transform: scale(0.92); }
+  .float-call svg { width: 26px; height: 26px; }
+
+  @keyframes pulseCall {
+    0%, 100% { box-shadow: 0 8px 24px rgba(10, 37, 64, 0.25), 0 0 0 0 rgba(200, 127, 79, 0.5); }
+    50% { box-shadow: 0 8px 24px rgba(10, 37, 64, 0.25), 0 0 0 14px rgba(200, 127, 79, 0); }
+  }
+
+  /* ---------- ANIMATIONS ---------- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; animation: fadeUp .8s ease forwards; }
+  .reveal-1 { animation-delay: .1s; }
+  .reveal-2 { animation-delay: .25s; }
+  .reveal-3 { animation-delay: .4s; }
+
+  @keyframes drip {
+    0%, 100% { transform: translateY(0); opacity: 0; }
+    50% { transform: translateY(8px); opacity: 1; }
+  }
+  .drop { animation: drip 2.5s ease-in-out infinite; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .hero-grid, .om-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-illust { max-width: 360px; margin: 0 auto; }
+    .services-grid, .prosess-grid, .kontakt-grid { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .foot-grid { grid-template-columns: 1fr; gap: 28px; }
+    .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); flex-direction: column; padding: 20px 24px; gap: 18px; border-bottom: 1px solid var(--cream-dark); align-items: stretch; }
+    .nav.open { display: flex; }
+    .nav .btn-call { text-align: center; }
+    .menu-toggle { display: block; }
+    section.block { padding: 64px 0; }
+    .hero { padding: 56px 0 72px; }
+    .topbar-info { gap: 14px; font-size: 13px; }
+    .om-facts { padding: 28px; }
+    .vakt-bar { flex-direction: column; text-align: center; padding: 20px; }
+    .float-call { display: flex; }
+    .signature { gap: 16px; }
+  }
+  @media (max-width: 480px) {
+    .trust-grid { grid-template-columns: 1fr; }
+    .hero-cta { flex-direction: column; }
+    .hero-cta a { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-info">
+      <span>📍 Turrmoen 14, 2635 Tretten</span>
+      <span>🕐 Man–Fre 07:30–16:00</span>
+    </div>
+    <div>
+      <span class="topbar-cta">📞 Vakttelefon: <a href="tel:+4741560233" style="color:inherit">415 60 233</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-head">
+  <div class="container head-inner">
+    <a href="#top" aria-label="Tretten Blikkenslager og Rørlegger AS">
+      <img class="logo-img" src="data:image/png;base64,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" alt="Tretten Blikkenslager &amp; Rørlegger AS">
+    </a>
+    <button class="menu-toggle" aria-label="Meny" onclick="document.querySelector('.nav').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav">
+      <a href="#tjenester">Tjenester</a>
+      <a href="#prosess">Slik jobber vi</a>
+      <a href="#om">Om oss</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="tel:+4761276355" class="btn-call">📞 61 27 63 55</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-eyebrow reveal reveal-1">Rørlegger på Tretten · Mesterbrev · Siden 1993</span>
+      <h1 class="reveal reveal-2">Det meste innen <em>rørleggerfaget.</em><br>Lokalt siden 1993.</h1>
+      <p class="hero-lead reveal reveal-3">
+        Lokal rørleggerbedrift på Tretten. Vi tar oss av baderom, varmeanlegg, sanitær og blikkenslagerarbeid for hus, hytter og næring i hele Gudbrandsdalen og Øyer.
+      </p>
+      <div class="hero-cta reveal reveal-3">
+        <a href="tel:+4761276355" class="btn-primary">Ring oss – 61 27 63 55 →</a>
+        <a href="#kontakt" class="btn-secondary">Avtal befaring</a>
+      </div>
+    </div>
+    <div class="hero-illust reveal reveal-2">
+      <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- soft glow circle -->
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c87f4f" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#c87f4f" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="copperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e0a47a"/>
+            <stop offset="100%" stop-color="#a76639"/>
+          </linearGradient>
+          <linearGradient id="creamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f6f1e8"/>
+            <stop offset="100%" stop-color="#ebe3d3"/>
+          </linearGradient>
+        </defs>
+
+        <circle cx="240" cy="240" r="220" fill="url(#glow)"/>
+
+        <!-- Tile wall background -->
+        <g opacity="0.6">
+          <rect x="40" y="40" width="400" height="400" rx="12" fill="#1a3a5c"/>
+          <!-- tile grid lines -->
+          <g stroke="#0a2540" stroke-width="1" opacity="0.5">
+            <line x1="40" y1="120" x2="440" y2="120"/>
+            <line x1="40" y1="200" x2="440" y2="200"/>
+            <line x1="40" y1="280" x2="440" y2="280"/>
+            <line x1="40" y1="360" x2="440" y2="360"/>
+            <line x1="120" y1="40" x2="120" y2="440"/>
+            <line x1="200" y1="40" x2="200" y2="440"/>
+            <line x1="280" y1="40" x2="280" y2="440"/>
+            <line x1="360" y1="40" x2="360" y2="440"/>
+          </g>
+        </g>
+
+        <!-- Sink basin -->
+        <ellipse cx="240" cy="380" rx="140" ry="22" fill="url(#creamGrad)" opacity="0.95"/>
+        <path d="M 100 380 Q 100 420 140 430 L 340 430 Q 380 420 380 380 Z" fill="#ebe3d3"/>
+        <ellipse cx="240" cy="380" rx="120" ry="16" fill="#1a3a5c" opacity="0.4"/>
+
+        <!-- Copper pipe back -->
+        <rect x="232" y="120" width="16" height="180" fill="url(#copperGrad)" rx="2"/>
+        <rect x="228" y="116" width="24" height="8" fill="#a76639" rx="2"/>
+
+        <!-- Faucet body -->
+        <path d="M 200 200 Q 200 180 220 180 L 260 180 Q 280 180 280 200 L 280 220 L 200 220 Z" fill="url(#copperGrad)"/>
+        <rect x="195" y="218" width="90" height="8" fill="#a76639" rx="2"/>
+
+        <!-- Faucet spout (curve) -->
+        <path d="M 240 180 Q 240 130 290 130 Q 340 130 340 200 L 340 270 Q 340 290 320 290 L 310 290 Q 308 290 308 292 L 308 298"
+              stroke="url(#copperGrad)" stroke-width="14" fill="none" stroke-linecap="round"/>
+
+        <!-- Spout tip -->
+        <rect x="298" y="295" width="20" height="14" fill="#a76639" rx="2"/>
+
+        <!-- Handles -->
+        <circle cx="215" cy="195" r="14" fill="url(#copperGrad)"/>
+        <circle cx="215" cy="195" r="6" fill="#0a2540"/>
+        <circle cx="265" cy="195" r="14" fill="url(#copperGrad)"/>
+        <circle cx="265" cy="195" r="6" fill="#0a2540"/>
+
+        <!-- Water drops (animated) -->
+        <ellipse class="drop" style="animation-delay:0s" cx="308" cy="320" rx="5" ry="8" fill="#c87f4f" opacity="0.85"/>
+        <ellipse class="drop" style="animation-delay:0.8s" cx="308" cy="340" rx="4" ry="6" fill="#c87f4f" opacity="0.6"/>
+        <ellipse class="drop" style="animation-delay:1.6s" cx="308" cy="360" rx="3" ry="5" fill="#c87f4f" opacity="0.4"/>
+
+        <!-- Splash hint at sink -->
+        <ellipse cx="308" cy="378" rx="22" ry="3" fill="#e0a47a" opacity="0.4"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="trust">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <span class="num"><em>30+</em></span>
+        <span class="lbl">År i bransjen</span>
+      </div>
+      <div class="trust-item">
+        <span class="num"><em>6</em></span>
+        <span class="lbl">Lokale fagfolk</span>
+      </div>
+      <div class="trust-item">
+        <span class="num"><em>★</em></span>
+        <span class="lbl">Mesterbrev</span>
+      </div>
+      <div class="trust-item">
+        <span class="num"><em>VVS</em></span>
+        <span class="lbl">Eksperten-medlem</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TJENESTER -->
+<section class="block tjenester" id="tjenester">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Hva vi gjør</span>
+      <h2>Tjenestene <em>våre</em></h2>
+      <p>Vi tar oss av det meste innen rørleggerfaget – fra mindre serviceoppdrag til komplette baderom og store byggeprosjekter.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v6"/><path d="M12 22v-6"/><circle cx="12" cy="12" r="4"/><path d="M4 12H2"/><path d="M22 12h-2"/>
+          </svg>
+        </div>
+        <h3>Baderom og våtrom</h3>
+        <p>Helrenovering eller mindre utskiftninger. Toalett, dusjløsninger, baderomsmøbler – alt etter våtromsnormen.</p>
+      </div>
+      <div class="service">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
+          </svg>
+        </div>
+        <h3>Varmeanlegg</h3>
+        <p>Bygging og reparasjon av varmeanlegg i nybygg eller ved rehabilitering av eldre bygg. Vi rådgir på det som passer for deg.</p>
+      </div>
+      <div class="service">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h2l3-9 4 18 3-9 2 0"/><path d="M19 12h2"/>
+          </svg>
+        </div>
+        <h3>Sanitæranlegg</h3>
+        <p>Nybygging og rehabilitering av sanitæranlegg for bolig, hytte og næring. Solid håndverk, langsiktige løsninger.</p>
+      </div>
+      <div class="service">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h18v10H3z"/><path d="M3 12h18"/><path d="M8 7v10"/><path d="M16 7v10"/>
+          </svg>
+        </div>
+        <h3>Rørlegger for nybygg</h3>
+        <p>Komplette rørleggertjenester for nybygg eller modernisering – hus, hytter, industribygg og næringsbygg i hele Gudbrandsdalen.</p>
+      </div>
+      <div class="service">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+          </svg>
+        </div>
+        <h3>Varmepumpe</h3>
+        <p>Montering og service på varmepumper. Vi sørger for at varmepumpen din kjører optimalt år etter år.</p>
+      </div>
+      <div class="service">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <h3>Sentralstøvsuger</h3>
+        <p>Installasjon av sentralstøvsuger – ren luft og enklere hverdag. Tilpasses huset eller hytta uansett alder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROSESS -->
+<section class="block prosess" id="prosess">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Slik jobber vi</span>
+      <h2>Fra <em>første</em> samtale til ferdig jobb</h2>
+      <p>Ingen overraskelser, ingen tåkeprat. Bare ryddig håndverk fra A til Å.</p>
+    </div>
+    <div class="prosess-grid">
+      <div class="step">
+        <span class="step-num">01.</span>
+        <h3>Ta kontakt</h3>
+        <p>Ring eller send e-post med en beskrivelse av jobben. Vi svarer raskt og avtaler videre.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02.</span>
+        <h3>Befaring</h3>
+        <p>Vi kommer ut, ser på prosjektet og foreslår løsning som passer for deg og budsjettet.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03.</span>
+        <h3>Utførelse</h3>
+        <p>Erfarne fagfolk gjør jobben ryddig, til riktig tid og etter alle gjeldende krav.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">04.</span>
+        <h3>Oppfølging</h3>
+        <p>Vi rydder etter oss, leverer dokumentasjon og er der hvis det trengs senere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OM OSS -->
+<section class="block om" id="om">
+  <div class="container">
+    <div class="om-grid">
+      <div class="om-text">
+        <span class="sec-eyebrow">Om oss</span>
+        <h2>En rørlegger med <em>røtter</em> i bygda</h2>
+        <p>Tretten Blikkenslager og Rørlegger AS ble stiftet i 1993. I over 30 år har vi vært en lokal partner for private og bedrifter i Gudbrandsdalen og Øyer kommune.</p>
+        <p>Bedriften har Mesterbrev og godkjent ansvarsrett. Det gir deg som kunde trygghet for at du har valgt en rørlegger med solid utdanning, lang praksis og kvalitetssikret håndverk.</p>
+        <p>Vi er medlem av VVS-Eksperten – en landsdekkende rørleggerkjede – og har lærling. På den måten sikrer vi både kompetanse og at faget føres videre.</p>
+        <div class="signature">
+          <div class="sig-line"></div>
+          <div class="sig-text">
+            <strong>Bjørn Olav Nyfløt</strong>
+            <span>Daglig leder</span>
+          </div>
+        </div>
+      </div>
+      <div class="om-facts">
+        <dl>
+          <div>
+            <dt>Etablert</dt>
+            <dd>1993</dd>
+          </div>
+          <div>
+            <dt>Selskapsform</dt>
+            <dd>Aksjeselskap (AS)</dd>
+          </div>
+          <div>
+            <dt>Daglig leder</dt>
+            <dd>Bjørn Olav Nyfløt</dd>
+          </div>
+          <div>
+            <dt>Organisasjonsnummer</dt>
+            <dd>967 418 153</dd>
+          </div>
+          <div>
+            <dt>Sertifiseringer</dt>
+            <dd>Mesterbrev · Godkjent ansvarsrett</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="block kontakt" id="kontakt">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-eyebrow" style="color: var(--copper-light)">Kom i kontakt</span>
+      <h2>Klar til å <em>hjelpe</em> deg</h2>
+      <p>Ring oss, send e-post eller kom innom verkstedet på Tretten. Vi tar imot små og store oppdrag.</p>
+    </div>
+    <div class="kontakt-grid">
+      <a href="tel:+4761276355" class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <span class="lbl">Telefon</span>
+        <span class="val">61 27 63 55</span>
+      </a>
+      <a href="mailto:bloroeas@online.no" class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>
+          </svg>
+        </div>
+        <span class="lbl">E-post</span>
+        <span class="val">bloroeas@online.no</span>
+      </a>
+      <a href="https://maps.google.com/?q=Turrmoen+14,+2635+Tretten" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 7-8 12-8 12s-8-5-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <span class="lbl">Besøk oss</span>
+        <span class="val">Turrmoen 14, Tretten</span>
+      </a>
+    </div>
+    <div class="vakt-bar">
+      <div>
+        <strong>Vakttelefon</strong>
+        <div style="opacity:0.9;font-size:14px;margin-top:4px">Trenger du tak i oss raskt? Bruk vakttelefonen.</div>
+      </div>
+      <a href="tel:+4741560233">Ring 415 60 233</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Tretten Blikkenslager &amp; Rørlegger AS</h4>
+        <p>Lokal rørlegger med Mesterbrev og over 30 års erfaring. Vi tar oppdrag i Gudbrandsdalen og Øyer kommune.</p>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <a href="tel:+4761276355">Tlf: 61 27 63 55</a>
+        <a href="tel:+4741560233">Vakt: 415 60 233</a>
+        <a href="mailto:bloroeas@online.no">bloroeas@online.no</a>
+      </div>
+      <div>
+        <h4>Adresse &amp; tider</h4>
+        <p>Turrmoen 14<br>2635 Tretten</p>
+        <p>Man–Fre 07:30–16:00</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© Tretten Blikkenslager og Rørlegger AS · Org.nr 967 418 153</span>
+      <span>Medlem av VVS-Eksperten</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CALL BUTTON (mobile) -->
+<a href="tel:+4761276355" class="float-call" aria-label="Ring oss">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+  </svg>
+</a>
+
+<script>
+  // Scroll progress bar
+  const progressBar = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    progressBar.style.width = progress + '%';
+  }, { passive: true });
+
+  // Subtle parallax on hero illustration
+  const heroIllust = document.querySelector('.hero-illust');
+  if (heroIllust && window.matchMedia('(min-width: 901px)').matches) {
+    window.addEventListener('scroll', () => {
+      const offset = window.pageYOffset;
+      if (offset < 700) {
+        heroIllust.style.transform = `translateY(${offset * 0.08}px)`;
+      }
+    }, { passive: true });
+  }
+
+  // Close mobile menu when clicking a link
+  document.querySelectorAll('.nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelector('.nav').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
